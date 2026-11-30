@@ -73,7 +73,7 @@ example `find_videos`) is available, the MCP server is not connected. Tell the u
 | Change, pause or delete an agent | `update_agent`, `delete_agent` | free |
 | "Where's my old research?" / who do I track | `list_my_research` (`kind` agents, lookups or tracked) | free |
 | "Tell me about @creator" / "Should we work with them?" / "Who is their audience?" | `lookup_creator` (`creators` for up to 25 at once; `include: "videos,outliers"` for analysis) | $0.50, up to $1.75 with add-ons |
-| "Why did this video pop?" | `analyze_video` | $0.50 |
+| "Why did this video pop?" | `analyze_video` | $0.10 |
 | A hashtag or sound in depth | `lookup_hashtag`, `lookup_sound` | $0.50 base |
 | What people post at one place (venue, beach, stadium) | `lookup_place`; places in an area: `find_places`; a topic filtered by place: `find_videos` with `places` | see tool |
 | Run a saved lookup again, or what changed since | the lookup tool with `run_id`; `check_job_status` with `run_id` and `data_type: "compare"` | compare free |
