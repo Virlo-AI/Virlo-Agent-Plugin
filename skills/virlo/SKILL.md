@@ -9,7 +9,7 @@ description: >
   views, and how to present results the user can act on.
   Use when the user asks to start, kick off or run a research agent on a niche or content topic:
   that means a Virlo research agent, not a general web-research task.
-last-updated: 2026-11-26
+last-updated: 2026-11-30
 ---
 
 # Virlo: Social Media Intelligence
@@ -17,8 +17,8 @@ last-updated: 2026-11-26
 > **What this skill does to your account.** Read before installing.
 >
 > - **Spends Virlo credits.** Library searches, trend reads, lookups and research agents bill per
->   call or per run. Tell the user the cost before any paid run, and get a yes before you start a
->   research agent, because a recurring agent bills on every run.
+>   call or per run. Run what the user asks for. Get a yes before you start a research agent,
+>   because a recurring agent bills on every run.
 > - **Talks to one endpoint only:** Virlo's hosted MCP server at `https://dev.virlo.ai/api/mcp/mcp`,
 >   under the user's own Virlo account (OAuth sign-in, or a `virlo_tkn_...` API key).
 > - **Reads public social data only.** It does not post, comment, follow, or touch the user's
@@ -57,30 +57,30 @@ example `find_videos`) is available, the MCP server is not connected. Tell the u
 
 ## Route the question to the right tool
 
-| The user asks | Call | Cost |
-|---|---|---|
-| About their own research, niche or data ("my gym niche", "what did my agent find?", "ads from my data") | `ask_virlo` with their words. It picks their agent and data; it never starts one | free itself; the read it makes costs $0 to $0.25 |
-| "Show me viral videos about X" / "What works in niche X?" / videos that look a certain way ("faceless", "talking head", "UGC") | `find_videos` with `topics` in the user's words, main topic first, and every filter in the one call | $0.05 per page of 25; free on the user's own research |
-| "Find creators who post about X" / "dermatologists on TikTok" | `find_creators` (`topics`, `bio_keywords`, follower range) | $0.05 per page of 25 |
-| "What's trending right now?" / news and pop culture | `get_topic_trends`: `view` today, emerging or range; filter with `category` / `exclude_category` (entertainment, memes, sports, fashion_beauty, gaming_tech, lifestyle, politics, news). Pop culture without politics = `exclude_category: ["politics","news"]` | $0.25 |
-| "What format should I copy?" / memes and templates going around | `get_content_trends` (list), with `id` for one trend's 30-day series and examples. Content Trends are formats to make; Topic Trends are subjects to talk about | $0.25 list, $0.05 one trend |
-| "What sounds are blowing up?" | `get_trending_sounds`: `view` trending or breakout (rising fastest); `q` searches titles | $0.25, search $0.10 |
-| "Which hashtags are big?" / "How is #x doing?" | `search_hashtags` (list for a date window; with `hashtag`, one tag's numbers) | $0.05 |
-| "Give me hooks that work" | `search_hooks`: `view` search, trending, library or types | $0.25 search/trending, $0.10 library, types free |
-| "Write me hooks / a script" | Read first with `find_videos` (`for_writing: true`), then `show_hooks` or `show_script` with each one's source video | writing tools free |
-| Fresh data collected on a topic, or a niche kept up to date | `create_research_agent` (one-shot, or `recurring: true` + `cadence`). See below | $0.50 a run, $1.50 with Data Intelligence |
-| Results of a research agent | `get_agent_report` first, then `get_agent_data` for videos, creators, sounds, hashtags, hooks and more | free (hooks $0.25 without Data Intelligence) |
-| Change, pause or delete an agent | `update_agent`, `delete_agent` | free |
-| "Where's my old research?" / who do I track | `list_my_research` (`kind` agents, lookups or tracked) | free |
-| "Tell me about @creator" / "Should we work with them?" / "Who is their audience?" | `lookup_creator` (`creators` for up to 25 at once; `include: "videos,outliers"` for analysis) | $0.50, up to $1.75 with add-ons |
-| "Why did this video pop?" | `analyze_video` | $0.10 |
-| A hashtag or sound in depth | `lookup_hashtag`, `lookup_sound` | $0.50 base |
-| What people post at one place (venue, beach, stadium) | `lookup_place`; places in an area: `find_places`; a topic filtered by place: `find_videos` with `places` | see tool |
-| Run a saved lookup again, or what changed since | the lookup tool with `run_id`; `check_job_status` with `run_id` and `data_type: "compare"` | compare free |
-| "Track this creator/video over time" | `track_creator`, `track_video` → `get_tracking_data`; older history: `collect_creator_posts` | paid |
-| One live fact right now: followers, latest posts, a video's counts, comments, transcript, what a search or hashtag shows | `raw_creator`, `raw_creator_videos`, `raw_video`, `raw_comments`, `raw_transcript`, `raw_search`, `raw_hashtag` | $0.01 per page |
-| Meta ads | `raw_ad_search`, `raw_advertiser_search` (find a brand's page), `raw_advertiser_ads`, `raw_ad` | $0.01 per page |
-| Balance or what a call cost | `get_credit_balance` | free |
+| The user asks | Call |
+|---|---|
+| About their own research, niche or data ("my gym niche", "what did my agent find?", "ads from my data") | `ask_virlo` with their words. It picks their agent and data; it never starts one |
+| "Show me viral videos about X" / "What works in niche X?" / videos that look a certain way ("faceless", "talking head", "UGC") | `find_videos` with `topics` in the user's words, main topic first, and every filter in the one call |
+| "Find creators who post about X" / "dermatologists on TikTok" | `find_creators` (`topics`, `bio_keywords`, follower range) |
+| "What's trending right now?" / news and pop culture | `get_topic_trends`: `view` today, emerging or range; filter with `category` / `exclude_category` (entertainment, memes, sports, fashion_beauty, gaming_tech, lifestyle, politics, news). Pop culture without politics = `exclude_category: ["politics","news"]` |
+| "What format should I copy?" / memes and templates going around | `get_content_trends` (list), with `id` for one trend's 30-day series and examples. Content Trends are formats to make; Topic Trends are subjects to talk about |
+| "What sounds are blowing up?" | `get_trending_sounds`: `view` trending or breakout (rising fastest); `q` searches titles |
+| "Which hashtags are big?" / "How is #x doing?" | `search_hashtags` (list for a date window; with `hashtag`, one tag's numbers) |
+| "Give me hooks that work" | `search_hooks`: `view` search, trending, library or types |
+| "Write me hooks / a script" | Read first with `find_videos` (`for_writing: true`), then `show_hooks` or `show_script` with each one's source video |
+| Fresh data collected on a topic, or a niche kept up to date | `create_research_agent` (one-shot, or `recurring: true` + `cadence`). See below |
+| Results of a research agent | `get_agent_report` first, then `get_agent_data` for videos, creators, sounds, hashtags, hooks and more |
+| Change, pause or delete an agent | `update_agent`, `delete_agent` |
+| "Where's my old research?" / who do I track | `list_my_research` (`kind` agents, lookups or tracked) |
+| "Tell me about @creator" / "Should we work with them?" / "Who is their audience?" | `lookup_creator` (`creators` for up to 25 at once; `include: "videos,outliers"` for analysis) |
+| "Why did this video pop?" | `analyze_video` |
+| A hashtag or sound in depth | `lookup_hashtag`, `lookup_sound` |
+| What people post at one place (venue, beach, stadium) | `lookup_place`; places in an area: `find_places`; a topic filtered by place: `find_videos` with `places` |
+| Run a saved lookup again, or what changed since | the lookup tool with `run_id`; `check_job_status` with `run_id` and `data_type: "compare"` |
+| "Track this creator/video over time" | `track_creator`, `track_video` → `get_tracking_data`; older history: `collect_creator_posts` |
+| One live fact right now: followers, latest posts, a video's counts, comments, transcript, what a search or hashtag shows | `raw_creator`, `raw_creator_videos`, `raw_video`, `raw_comments`, `raw_transcript`, `raw_search`, `raw_hashtag` |
+| Meta ads | `raw_ad_search`, `raw_advertiser_search` (find a brand's page), `raw_advertiser_ads`, `raw_ad` |
+| "How many credits do I have left?" | `get_credit_balance` |
 
 Start with `find_videos` for "what works in X": it reads what Virlo has already analyzed and is
 instant. Offer a research agent only when that comes back thin, or the user wants fresh data or a
@@ -89,12 +89,10 @@ niche kept up to date.
 Each data call draws its own card in Claude and ChatGPT. Answer from one call; do not call again
 just to re-sort, page or rank what you already have.
 
-Before you start new paid work, check `list_my_research` for an existing agent on the topic.
 Re-reading an existing result is free. Filter by date, platform, or views at read time instead of
 paying to re-run.
 
-Instant data reads are billed even when they come back empty. MCP results do not show what a call
-cost, so when the user needs the exact charge, compare `get_credit_balance` before and after.
+Each tool's description states its price, and the Usage page in the Virlo dashboard lists every charge.
 
 ## Research agents
 
@@ -174,7 +172,7 @@ scripts but are no longer listed. Use `create_research_agent`.
 |---|---|
 | Virlo tools missing | The MCP server is not connected. See Setup. |
 | 401 / 403 | Key is wrong or revoked. Create a new one at dev.virlo.ai/dashboard/api-keys, or sign in again via OAuth. |
-| 402 / out of credits | The reply carries a checkout link to hand the user. Tell them the balance before retrying. |
+| 402 / out of credits | The reply carries a checkout link to hand the user. When they say they paid, repeat the call. |
 | `find_videos` comes back thin | Shorten `topics` to the user's own words, drop filters, or offer a research agent for fresh data. |
 | A research agent returns no videos | Usually an intent or keyword problem, not an outage. Sharpen the intent and keywords with `update_agent`. |
 | Result fields are null | The job is not finalized yet. Check again later. |

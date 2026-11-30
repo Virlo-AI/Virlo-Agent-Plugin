@@ -6,7 +6,7 @@ description: >
   a niche, which creators to study, and how to tell a real trend from noise. Uses the Virlo MCP
   tools for data. For creators, social media managers, marketers, and founders doing organic
   short-form video.
-last-updated: 2026-11-26
+last-updated: 2026-11-30
 ---
 
 # Short-Form Trend Research
@@ -14,7 +14,8 @@ last-updated: 2026-11-26
 > **What this skill does, and does not do.** It is advisory. It plans research, reads Virlo data,
 > and turns it into content decisions. It does not post, schedule, or touch the user's social
 > accounts, does not run local commands, and does not write files. Data calls go through the
-> companion `virlo` skill and follow its cost rules: confirm before any paid run.
+> companion `virlo` skill and follow its rules: run what the user asks for, and get a yes before
+> starting a research agent or tracking.
 
 ## Your role
 
@@ -56,7 +57,7 @@ platforms.
 
 ## Benchmark against the niche
 
-1. `lookup_creator` on the user's own account (confirm the cost).
+1. `lookup_creator` on the user's own account.
 2. Read `benchmarks` from a research agent on the niche (`get_agent_data`,
    `data_type: "benchmarks"`) for the user's follower tier.
 3. Compare: median views, engagement rate, posting cadence (from the lookup's videos, or
