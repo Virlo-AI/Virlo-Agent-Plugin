@@ -53,7 +53,7 @@ These need code in the reseller's repo and a funded Virlo key, so they are a sep
 
 | Reseller | What it needs | Status |
 | - | - | - |
-| Monid (monid-ai/monid) | A connector PR (`connectors/virlo/`) plus an email to support@monid.ai | Not started. Bill from the `X-Credits-Used` header so their pinned prices cannot drift from ours |
+| Monid (monid-ai/monid) | A connector PR (`connectors/virlo/`) plus an email to support@monid.ai | PR open Dec 4 2026: https://github.com/monid-ai/monid/pull/322 (15 endpoints, one-time agents as a job). Email to support@monid.ai from andres@virlo.ai pending. Prices are pinned as literals in the connector (Monid cannot read our `X-Credits-Used` header), so a Virlo price change needs a PR there too. Monid needs a funded Virlo key once accepted |
 
 ## Mirror repos
 
