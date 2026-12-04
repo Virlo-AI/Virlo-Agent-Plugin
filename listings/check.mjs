@@ -94,29 +94,6 @@ if (errors.length) {
 
 // ---- mirrors (report only) -------------------------------------------------
 if (process.argv.includes('--mirrors')) {
-  const raw = async (repo, path) => {
-    const res = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/${path}`)
-    return res.ok ? res.text() : null
-  }
-  console.log('\nMirror repos (report only):')
-  for (const m of src.mirrors) {
-    const notes = []
-    for (const path of m.manifests) {
-      const text = await raw(m.repo, path)
-      if (text == null) { notes.push(`${path} missing`); continue }
-      const versions = [...text.matchAll(/"version":\s*"([^"]+)"/g)].map((x) => x[1])
-      const off = versions.filter((v) => v !== src.version)
-      if (off.length) notes.push(`${path} version ${[...new Set(off)].join(', ')} (hub ${src.version})`)
-    }
-    for (const path of ['.mcp.json', 'mcp.json']) {
-      const text = await raw(m.repo, path)
-      if (text != null && !text.includes(src.serverUrl)) notes.push(`${path} does not point at ${src.serverUrl}`)
-    }
-    for (const path of src.mirroredFiles) {
-      const [mine, theirs] = [readFileSync(join(root, path), 'utf8'), await raw(m.repo, path)]
-      if (theirs == null) notes.push(`${path} missing`)
-      else if (theirs.replace(/\r\n/g, '\n') !== mine.replace(/\r\n/g, '\n')) notes.push(`${path} differs from hub`)
-    }
-    console.log(`  ${m.repo}: ${notes.length ? '\n    - ' + notes.join('\n    - ') : 'in step with hub'}`)
-  }
+  const { report } = await import('./mirrors.mjs')
+  await report()
 }
