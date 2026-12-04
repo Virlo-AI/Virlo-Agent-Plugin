@@ -1,7 +1,7 @@
 # Virlo Agent Plugin
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.0-green.svg)](https://github.com/Virlo-AI/Virlo-Agent-Plugin)
+[![Version](https://img.shields.io/badge/version-0.5.1-green.svg)](https://github.com/Virlo-AI/Virlo-Agent-Plugin)
 [![MCP](https://img.shields.io/badge/MCP-remote_server-8A2BE2)](https://dev.virlo.ai/docs/mcp)
 [![Agent Plugins](https://img.shields.io/badge/Agent_Plugins-1.0.0-black)](https://agent-plugins.org)
 

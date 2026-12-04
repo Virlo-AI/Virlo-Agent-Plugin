@@ -1,0 +1,222 @@
+{
+  "_comment": "Shared facts every Virlo listing must agree on. Directory descriptions stay hand-written in each manifest (they are tailored per directory on purpose). Run: node listings/check.mjs",
+  "version": "0.5.1",
+  "pluginName": "virlo",
+  "mcpRegistryName": "io.github.Virlo-AI/virlo",
+  "serverUrl": "https://dev.virlo.ai/api/mcp/mcp",
+  "homepage": "https://dev.virlo.ai/docs/mcp",
+  "repository": "https://github.com/Virlo-AI/Virlo-Agent-Plugin",
+  "license": "MIT",
+  "author": {
+    "name": "Virlo",
+    "email": "support@virlo.ai",
+    "url": "https://virlo.ai"
+  },
+  "legal": {
+    "privacyPolicyUrl": "https://virlo.ai/legal/privacy-policy",
+    "termsOfServiceUrl": "https://virlo.ai/legal/terms-of-service",
+    "supportUrl": "https://virlo.ai/support"
+  },
+  "manifests": {
+    ".claude-plugin/marketplace.json": {
+      "versions": [
+        "metadata.version",
+        "plugins.0.version"
+      ],
+      "names": [
+        "name",
+        "plugins.0.name"
+      ]
+    },
+    ".claude-plugin/plugin.json": {
+      "versions": [
+        "version"
+      ],
+      "names": [
+        "name"
+      ]
+    },
+    ".cursor-plugin/plugin.json": {
+      "versions": [
+        "version"
+      ],
+      "names": [
+        "name"
+      ]
+    },
+    ".grok-plugin/plugin.json": {
+      "versions": [
+        "version"
+      ],
+      "names": [
+        "name"
+      ]
+    },
+    "plugin.json": {
+      "versions": [
+        "version"
+      ],
+      "names": [
+        "name"
+      ]
+    },
+    "rakazo/plugin.json": {
+      "versions": [
+        "version"
+      ],
+      "names": [
+        "name"
+      ],
+      "noPlaceholders": true
+    },
+    "server.json": {
+      "versions": [
+        "version"
+      ],
+      "serverUrls": [
+        "remotes.0.url"
+      ]
+    },
+    ".mcp.json": {
+      "serverUrls": [
+        "mcpServers.virlo.url"
+      ]
+    },
+    "mcp.json": {
+      "serverUrls": [
+        "mcpServers.virlo.url"
+      ]
+    },
+    "rakazo/mcp.json": {
+      "serverUrls": [
+        "mcpServers.virlo.url"
+      ],
+      "noPlaceholders": true
+    },
+    "context7.json": {}
+  },
+  "mustExist": [
+    "skills/virlo/SKILL.md",
+    "skills/short-form-trend-research/SKILL.md",
+    "commands/creator-deep-dive.md",
+    "commands/genre-monitor.md",
+    "commands/niche-analysis.md",
+    "commands/trend-scout.md",
+    "rules/virlo-api-usage.mdc",
+    "assets/logo.svg",
+    "assets/icon.svg"
+  ],
+  "mirrors": [
+    {
+      "repo": "Virlo-AI/virlo-claude-plugin",
+      "why": "Claude marketplace install command Virlo-AI/virlo-claude-plugin",
+      "manifests": [
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json"
+      ],
+      "files": {
+        "skills/virlo/SKILL.md": {
+          "from": "skills/virlo/SKILL.md",
+          "keepSections": [
+            "intro",
+            "## Keeping this skill updated",
+            "## Setup",
+            "## Present results the user can act on"
+          ],
+          "keepRows": [
+            "| 401 / 403 |"
+          ]
+        },
+        "skills/short-form-trend-research/SKILL.md": {
+          "from": "skills/short-form-trend-research/SKILL.md"
+        },
+        "commands/creator-deep-dive.md": {
+          "from": "commands/creator-deep-dive.md"
+        },
+        "commands/genre-monitor.md": {
+          "from": "commands/genre-monitor.md"
+        },
+        "commands/niche-analysis.md": {
+          "from": "commands/niche-analysis.md"
+        },
+        "commands/trend-scout.md": {
+          "from": "commands/trend-scout.md"
+        }
+      }
+    },
+    {
+      "repo": "Virlo-AI/Virlo-Cursor-Plugin",
+      "why": "Cursor plugin repo",
+      "manifests": [
+        ".cursor-plugin/plugin.json",
+        ".cursor-plugin/marketplace.json"
+      ],
+      "files": {
+        "skills/virlo/SKILL.md": {
+          "from": "skills/virlo/SKILL.md",
+          "keepSections": [
+            "intro",
+            "## Keeping this skill updated",
+            "## Setup",
+            "## Present results the user can act on"
+          ],
+          "keepRows": [
+            "| 401 / 403 |"
+          ]
+        },
+        "skills/short-form-trend-research/SKILL.md": {
+          "from": "skills/short-form-trend-research/SKILL.md"
+        },
+        "commands/creator-deep-dive.md": {
+          "from": "commands/creator-deep-dive.md"
+        },
+        "commands/genre-monitor.md": {
+          "from": "commands/genre-monitor.md"
+        },
+        "commands/niche-analysis.md": {
+          "from": "commands/niche-analysis.md"
+        },
+        "commands/trend-scout.md": {
+          "from": "commands/trend-scout.md"
+        }
+      }
+    },
+    {
+      "repo": "Virlo-AI/virlo-grok-plugin",
+      "why": "Grok marketplace PR xai-org/plugin-marketplace#1733 pins this repo",
+      "manifests": [
+        ".grok-plugin/plugin.json",
+        ".grok-plugin/marketplace.json"
+      ],
+      "files": {
+        "skills/virlo/SKILL.md": {
+          "from": "skills/virlo/SKILL.md",
+          "keepSections": [
+            "intro",
+            "## Keeping this skill updated",
+            "## Setup",
+            "## Present results the user can act on"
+          ],
+          "keepRows": [
+            "| 401 / 403 |"
+          ]
+        },
+        "skills/short-form-trend-research/SKILL.md": {
+          "from": "skills/short-form-trend-research/SKILL.md"
+        },
+        "commands/creator-deep-dive.md": {
+          "from": "commands/creator-deep-dive.md"
+        },
+        "commands/genre-monitor.md": {
+          "from": "commands/genre-monitor.md"
+        },
+        "commands/niche-analysis.md": {
+          "from": "commands/niche-analysis.md"
+        },
+        "commands/trend-scout.md": {
+          "from": "commands/trend-scout.md"
+        }
+      }
+    }
+  ]
+}

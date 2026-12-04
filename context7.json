@@ -9,5 +9,5 @@
     "Rank videos by weighted virality ln(views/followers)*ln(followers), never by raw views, and never compare raw views across platforms.",
     "Full tool reference and live pricing: https://dev.virlo.ai/docs/mcp"
   ],
-  "excludeFolders": ["assets"]
+  "excludeFolders": ["assets", "listings"]
 }
