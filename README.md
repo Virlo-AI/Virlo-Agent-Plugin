@@ -92,6 +92,7 @@ This repo is a portable [Agent Plugin](https://agent-plugins.org) (spec 1.0.0). 
 | `.claude-plugin/`, `.mcp.json` | Claude Code (OAuth, no key) |
 | `.cursor-plugin/plugin.json` | Cursor marketplace |
 | `.grok-plugin/plugin.json`, `.mcp.json` | Grok Build (xAI plugin marketplace) |
+| `rakazo/` | [Rakazo](https://rakazo.com) plugin marketplace (OAuth, no key: Rakazo rejects `${env:...}` placeholders) |
 | `server.json` | [MCP Registry](https://registry.modelcontextprotocol.io) |
 | `rules/virlo-api-usage.mdc` | Cursor always-apply rule |
 | `commands/` | Slash commands (Claude Code, Cursor) |
